@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:i_declare/core/apps_icon.dart';
+import 'package:i_declare/feature/nav_bar/controller/nav_controller.dart';
+
+class NavBar extends StatelessWidget {
+  const NavBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final navController = Get.put(NavController());
+
+    return Scaffold(
+      body: Obx(
+        () => navController.page[navController.isTab.value],
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Container(
+        margin: const EdgeInsets.only(left: 20, right: 20, bottom: 0),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xff9C70FF),
+              Color(0xff645AFF),
+              Color(0xff645AFF),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(30.r),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black26,
+              spreadRadius: 0,
+              blurRadius: 10,
+            ),
+          ],
+        ),
+        child: Obx(
+          () => ClipRRect(
+            borderRadius: BorderRadius.circular(30.r),
+            child: BottomNavigationBar(
+              currentIndex: navController.isTab.value,
+              onTap: (value) {
+                navController.isTab.value = value;
+              },
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              type: BottomNavigationBarType.fixed,
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              selectedItemColor: Colors.white,
+              unselectedItemColor: Colors.white70,
+              items: <BottomNavigationBarItem>[
+                BottomNavigationBarItem(
+                  icon: navController.isTab.value == 0
+                      ? SvgPicture.asset(
+                          AppIcon.selectedHome,
+                          height: 28.h,
+                          width: 28.w,
+                        )
+                      : SvgPicture.asset(AppIcon.home,
+                          height: 28.h, width: 28.w),
+                  label: 'Home',
+                ),
+                BottomNavigationBarItem(
+                  icon: navController.isTab.value == 1
+                      ? SvgPicture.asset(AppIcon.selectedCollection,
+                          height: 28.h, width: 28.w)
+                      : SvgPicture.asset(AppIcon.collection,
+                          height: 28.h, width: 28.w),
+                  label: 'Collection',
+                ),
+                BottomNavigationBarItem(
+                  icon: navController.isTab.value == 2
+                      ? SvgPicture.asset(AppIcon.selectedSetting,
+                      height: 28.h, width: 28.w)
+                      : SvgPicture.asset(AppIcon.setting,
+                      height: 28.h, width: 28.w),
+                  label: 'Setting',
+                ),
+                BottomNavigationBarItem(
+                  icon: navController.isTab.value == 3
+                      ? SvgPicture.asset(AppIcon.selectedUser,
+                          height: 28.h, width: 28.w)
+                      : SvgPicture.asset(AppIcon.user,
+                          height: 28.h, width: 28.w),
+                  label: 'User',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
